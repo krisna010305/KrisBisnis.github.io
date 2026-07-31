@@ -1,561 +1,775 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portal Berita - Informasi Terkini</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>KRIS DIGITAL — Premium Digital Access</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='4' y1='2' x2='28' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%237c6bff'/%3E%3Cstop offset='55%25' stop-color='%235be8e0'/%3E%3Cstop offset='100%25' stop-color='%23ff6bc4'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2 L28 11 L23.5 27 L8.5 27 L4 11 Z' fill='%230e0c17' stroke='url(%23g)' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#08070c;
+    --bg-1:#0e0c17;
+    --violet:#7c6bff;
+    --cyan:#5be8e0;
+    --pink:#ff6bc4;
+    --ink:#f3f1fa;
+    --ink-dim:#a9a4bd;
+    --ink-faint:#6b6680;
+    --glass:rgba(255,255,255,0.055);
+    --glass-border:rgba(255,255,255,0.09);
+    --glass-hi:rgba(255,255,255,0.14);
+    --success:#5be89f;
+  }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
-        }
+  *{margin:0;padding:0;box-sizing:border-box;}
 
-        header {
-            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
-            color: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
+  html{scroll-behavior:smooth;}
 
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+  body{
+    background:var(--bg-0);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+    min-height:100vh;
+  }
 
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
+  /* Animated mesh background */
+  .mesh{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    overflow:hidden;
+    pointer-events:none;
+  }
+  .mesh::before, .mesh::after{
+    content:'';
+    position:absolute;
+    width:70vmax;
+    height:70vmax;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:0.35;
+  }
+  .mesh::before{
+    background:radial-gradient(circle, var(--violet), transparent 70%);
+    top:-20%;
+    left:-15%;
+    animation:float1 22s ease-in-out infinite;
+  }
+  .mesh::after{
+    background:radial-gradient(circle, var(--cyan), transparent 70%);
+    bottom:-25%;
+    right:-15%;
+    animation:float2 26s ease-in-out infinite;
+  }
+  .mesh-pink{
+    position:absolute;
+    width:55vmax;
+    height:55vmax;
+    border-radius:50%;
+    background:radial-gradient(circle, var(--pink), transparent 70%);
+    filter:blur(100px);
+    opacity:0.22;
+    top:30%;
+    left:40%;
+    animation:float3 30s ease-in-out infinite;
+  }
+  @keyframes float1{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(8%,10%) scale(1.1);}
+  }
+  @keyframes float2{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(-6%,-8%) scale(1.15);}
+  }
+  @keyframes float3{
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-45%,-55%) scale(1.2);}
+  }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+  .grain{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    opacity:0.03;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-        .search-box {
-            display: flex;
-            gap: 0.5rem;
-        }
+  .wrap{
+    position:relative;
+    z-index:2;
+    max-width:520px;
+    margin:0 auto;
+    padding:0 18px 100px;
+  }
 
-        .search-box input {
-            padding: 0.6rem 1rem;
-            border: none;
-            border-radius: 25px;
-            width: 250px;
-            font-size: 0.9rem;
-        }
+  /* Nav */
+  nav{
+    position:sticky;
+    top:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 18px;
+    max-width:520px;
+    margin:0 auto;
+    backdrop-filter:blur(20px) saturate(150%);
+    -webkit-backdrop-filter:blur(20px) saturate(150%);
+    background:rgba(8,7,12,0.55);
+  }
+  .logo{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:0.5px;
+    display:flex;
+    align-items:center;
+    gap:9px;
+  }
+  .logo-mark{
+    width:30px;height:30px;
+    flex-shrink:0;
+    filter:drop-shadow(0 0 8px rgba(124,107,255,0.55));
+  }
+  .nav-cta{
+    font-size:13px;
+    font-weight:600;
+    color:var(--ink);
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    padding:8px 14px;
+    border-radius:100px;
+    backdrop-filter:blur(10px);
+    text-decoration:none;
+  }
 
-        .search-box button {
-            padding: 0.6rem 1.5rem;
-            background: #ff6b6b;
-            color: white;
-            border: none;
-            border-radius: 25px;
-            cursor: pointer;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
+  /* Hero */
+  .hero{
+    padding:52px 4px 30px;
+    text-align:left;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--cyan);
+    background:rgba(91,232,224,0.08);
+    border:1px solid rgba(91,232,224,0.25);
+    padding:6px 12px;
+    border-radius:100px;
+    margin-bottom:20px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--success);
+    box-shadow:0 0 8px var(--success);
+    animation:pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{opacity:1;}
+    50%{opacity:0.4;}
+  }
+  h1{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:40px;
+    line-height:1.08;
+    font-weight:700;
+    letter-spacing:-1px;
+    margin-bottom:16px;
+  }
+  h1 span{
+    background:linear-gradient(120deg,var(--violet),var(--cyan) 60%,var(--pink));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .hero p{
+    color:var(--ink-dim);
+    font-size:15px;
+    line-height:1.6;
+    max-width:400px;
+    margin-bottom:28px;
+  }
+  .hero-stats{
+    display:flex;
+    gap:24px;
+    margin-top:8px;
+  }
+  .stat b{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:22px;
+    display:block;
+    font-weight:700;
+  }
+  .stat span{
+    font-size:11px;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
 
-        .search-box button:hover {
-            background: #ee5a52;
-        }
+  /* Section headers */
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    margin:44px 4px 16px;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:21px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section-head .icon-badge{
+    width:34px;height:34px;
+    border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:17px;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+  }
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:10px;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
 
-        nav {
-            background: white;
-            padding: 1rem 0;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
+  /* Product card (glass) */
+  .card{
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:20px;
+    padding:18px;
+    margin-bottom:14px;
+    backdrop-filter:blur(24px) saturate(160%);
+    -webkit-backdrop-filter:blur(24px) saturate(160%);
+    position:relative;
+    overflow:hidden;
+    transition:transform 0.25s ease, border-color 0.25s ease;
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    top:-1px;left:-1px;right:-1px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--glass-hi),transparent);
+  }
+  .card:active{
+    transform:scale(0.985);
+  }
+  .card-top{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .card-icon{
+    width:44px;height:44px;
+    border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);
+    background:rgba(255,255,255,0.06);
+    padding:9px;
+  }
+  .card-icon img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+  }
+  .card-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:16.5px;
+    font-weight:600;
+  }
+  .card-note{
+    font-size:11.5px;
+    color:var(--ink-faint);
+    margin-top:2px;
+  }
 
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
+  .variants{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .variant{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 14px;
+    border-radius:13px;
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(255,255,255,0.05);
+  }
+  .variant-info{
+    display:flex;
+    flex-direction:column;
+    gap:1px;
+  }
+  .variant-name{
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--ink);
+  }
+  .variant-sub{
+    font-size:11px;
+    color:var(--ink-faint);
+  }
+  .variant-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .variant-price{
+    font-family:'JetBrains Mono',monospace;
+    font-size:14px;
+    font-weight:600;
+    color:var(--cyan);
+    white-space:nowrap;
+  }
+  .order-btn{
+    font-family:'Inter',sans-serif;
+    font-size:12px;
+    font-weight:600;
+    color:var(--bg-0);
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    border:none;
+    padding:8px 14px;
+    border-radius:100px;
+    cursor:pointer;
+    white-space:nowrap;
+    text-decoration:none;
+    display:inline-block;
+    transition:opacity 0.2s, transform 0.15s;
+  }
+  .order-btn:active{
+    transform:scale(0.94);
+    opacity:0.85;
+  }
 
-        .nav-links a {
-            color: #333;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
-            cursor: pointer;
-        }
+  .footnote{
+    margin-top:12px;
+    padding:10px 12px;
+    border-radius:10px;
+    background:rgba(255,107,196,0.06);
+    border:1px solid rgba(255,107,196,0.18);
+    font-size:11px;
+    line-height:1.5;
+    color:#e8b8d4;
+  }
 
-        .nav-links a:hover {
-            color: #2a5298;
-        }
+  /* Product icon backgrounds - subtle tint per brand */
+  .ic-netflix{background:rgba(229,9,20,0.12);}
+  .ic-canva{background:rgba(125,42,232,0.12);}
+  .ic-youtube{background:rgba(255,0,0,0.12);}
+  .ic-capcut{background:rgba(0,240,255,0.1);}
+  .ic-vidio{background:rgba(255,95,0,0.12);}
+  .ic-spotify{background:rgba(30,215,96,0.12);}
+  .ic-getcontact{background:rgba(66,133,244,0.12);}
+  .ic-alight{background:rgba(124,77,255,0.12);}
+  .ic-vpn{background:rgba(90,90,140,0.15);}
 
-        .nav-links a.active {
-            color: #2a5298;
-            border-bottom: 2px solid #2a5298;
-        }
+  /* Trust strip */
+  .trust{
+    display:flex;
+    gap:10px;
+    margin:36px 4px;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .trust::-webkit-scrollbar{display:none;}
+  .trust-item{
+    flex:0 0 auto;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:14px;
+    padding:12px 16px;
+    text-align:center;
+    min-width:100px;
+    backdrop-filter:blur(20px);
+  }
+  .trust-item b{
+    display:block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size:15px;
+  }
+  .trust-item span{
+    font-size:10px;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+  }
 
-        main {
-            padding: 2rem 0;
-        }
+  /* How it works */
+  .steps{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+  .step{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:16px;
+    padding:14px 16px;
+    backdrop-filter:blur(20px);
+  }
+  .step-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    font-weight:600;
+    color:var(--bg-0);
+    background:linear-gradient(135deg,var(--cyan),var(--violet));
+    width:26px;height:26px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .step-text b{
+    display:block;
+    font-size:14px;
+    margin-bottom:2px;
+  }
+  .step-text span{
+    font-size:12px;
+    color:var(--ink-dim);
+    line-height:1.5;
+  }
 
-        .headline {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
+  /* Floating WA button */
+  .float-wa{
+    position:fixed;
+    bottom:22px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:60;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:linear-gradient(135deg,var(--violet),var(--cyan));
+    color:var(--bg-0);
+    font-weight:700;
+    font-size:14px;
+    padding:14px 26px;
+    border-radius:100px;
+    text-decoration:none;
+    box-shadow:0 8px 30px rgba(124,107,255,0.4), 0 0 0 1px rgba(255,255,255,0.1) inset;
+    max-width:calc(520px - 36px);
+    width:calc(100% - 36px);
+    justify-content:center;
+  }
 
-        .headline-image {
-            width: 100%;
-            height: 400px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-        }
+  footer{
+    text-align:center;
+    padding:30px 20px 10px;
+    color:var(--ink-faint);
+    font-size:11px;
+    line-height:1.8;
+  }
+  footer a{color:var(--cyan); text-decoration:none;}
 
-        .headline-content {
-            padding: 2rem;
-        }
-
-        .headline-content h1 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            color: #1e3c72;
-        }
-
-        .headline-meta {
-            display: flex;
-            gap: 1.5rem;
-            margin-bottom: 1rem;
-            color: #666;
-            font-size: 0.9rem;
-        }
-
-        .category-badge {
-            background: #ff6b6b;
-            color: white;
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-
-        .news-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .news-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
-        }
-
-        .news-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
-        }
-
-        .news-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 2rem;
-        }
-
-        .news-content {
-            padding: 1.5rem;
-        }
-
-        .news-content h3 {
-            margin-bottom: 0.5rem;
-            color: #1e3c72;
-            font-size: 1.2rem;
-        }
-
-        .news-content p {
-            color: #666;
-            margin-bottom: 1rem;
-            font-size: 0.95rem;
-        }
-
-        .news-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85rem;
-            color: #999;
-        }
-
-        .article-view {
-            background: white;
-            padding: 3rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        .article-view h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1.5rem;
-            color: #1e3c72;
-        }
-
-        .article-view .article-meta {
-            display: flex;
-            gap: 2rem;
-            margin-bottom: 2rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid #eee;
-            color: #666;
-        }
-
-        .article-view .article-image {
-            width: 100%;
-            height: 400px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 4rem;
-            border-radius: 10px;
-            margin-bottom: 2rem;
-        }
-
-        .article-view .article-content {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            color: #444;
-        }
-
-        .article-view .article-content p {
-            margin-bottom: 1.5rem;
-        }
-
-        .back-button {
-            display: inline-block;
-            margin-bottom: 2rem;
-            padding: 0.8rem 1.5rem;
-            background: #2a5298;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background 0.3s;
-            cursor: pointer;
-            border: none;
-            font-size: 1rem;
-        }
-
-        .back-button:hover {
-            background: #1e3c72;
-        }
-
-        footer {
-            background: #1e3c72;
-            color: white;
-            padding: 2rem 0;
-            text-align: center;
-            margin-top: 3rem;
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .search-box input {
-                width: 200px;
-            }
-
-            .headline-image, .article-view .article-image {
-                height: 250px;
-                font-size: 2rem;
-            }
-
-            .article-view {
-                padding: 1.5rem;
-            }
-
-            .article-view h1 {
-                font-size: 1.8rem;
-            }
-        }
-    </style>
+  @media (min-width:521px){
+    .wrap{padding-left:24px;padding-right:24px;}
+  }
+</style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">
-                    📰 Portal Berita
-                </div>
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Cari berita...">
-                    <button onclick="searchNews()">Cari</button>
-                </div>
-            </div>
-        </div>
-    </header>
 
-    <nav>
-        <div class="container">
-            <ul class="nav-links">
-                <li><a class="active" onclick="filterCategory('all')">Semua</a></li>
-                <li><a onclick="filterCategory('politik')">Politik</a></li>
-                <li><a onclick="filterCategory('ekonomi')">Ekonomi</a></li>
-                <li><a onclick="filterCategory('teknologi')">Teknologi</a></li>
-                <li><a onclick="filterCategory('olahraga')">Olahraga</a></li>
-                <li><a onclick="filterCategory('hiburan')">Hiburan</a></li>
-            </ul>
-        </div>
-    </nav>
+<div class="mesh"></div>
+<div class="mesh-pink"></div>
+<div class="grain"></div>
 
-    <main class="container">
-        <div id="homeView">
-            <section class="headline" onclick="showArticle(0)">
-                <div class="headline-image">📸</div>
-                <div class="headline-content">
-                    <span class="category-badge">POLITIK</span>
-                    <h1>Pemerintah Luncurkan Program Transformasi Digital Nasional 2025</h1>
-                    <div class="headline-meta">
-                        <span>📅 6 November 2025</span>
-                        <span>✍️ Admin Berita</span>
-                        <span>👁️ 1,234 views</span>
-                    </div>
-                    <p>Presiden mengumumkan program transformasi digital yang akan menjangkau seluruh pelosok negeri. Program ini diharapkan dapat meningkatkan kualitas layanan publik dan mendorong pertumbuhan ekonomi digital di Indonesia...</p>
-                </div>
-            </section>
+<nav>
+  <div class="logo">
+    <svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="krisGrad" x1="4" y1="2" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#7c6bff"/>
+          <stop offset="55%" stop-color="#5be8e0"/>
+          <stop offset="100%" stop-color="#ff6bc4"/>
+        </linearGradient>
+      </defs>
+      <path d="M16 2 L28 11 L23.5 27 L8.5 27 L4 11 Z" fill="url(#krisGrad)" fill-opacity="0.18" stroke="url(#krisGrad)" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M16 2 L16 30" stroke="url(#krisGrad)" stroke-width="1.1" stroke-opacity="0.65"/>
+      <path d="M4 11 L28 11" stroke="url(#krisGrad)" stroke-width="1.1" stroke-opacity="0.65"/>
+      <path d="M16 2 L23.5 27 M16 2 L8.5 27" stroke="url(#krisGrad)" stroke-width="0.8" stroke-opacity="0.4"/>
+    </svg>
+    KRIS <span style="font-weight:400;opacity:0.6;margin-left:2px;">DIGITAL</span>
+  </div>
+  <a href="#produk" class="nav-cta">Lihat Produk</a>
+</nav>
 
-            <h2 style="margin-bottom: 1.5rem; color: #1e3c72;">Berita Terkini</h2>
-            <div class="news-grid" id="newsGrid"></div>
-        </div>
+<div class="wrap">
 
-        <div id="articleView" class="hidden"></div>
-    </main>
+  <section class="hero">
+    <div class="eyebrow">Live · Proses Otomatis</div>
+    <h1>Akun premium,<br><span>harga bersahabat.</span></h1>
+    <p>Netflix, Spotify, Canva, CapCut, dan lainnya — akun terverifikasi, garansi replace, kirim otomatis setelah bayar.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>9+</b><span>Layanan</span></div>
+      <div class="stat"><b>24/7</b><span>Proses Order</span></div>
+      <div class="stat"><b>100%</b><span>Garansi</span></div>
+    </div>
+  </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Portal Berita. Semua hak dilindungi.</p>
-            <p>Website berita untuk informasi terkini dan terpercaya</p>
-        </div>
-    </footer>
+  <div class="trust">
+    <div class="trust-item"><b>⚡ Instan</b><span>Kirim Otomatis</span></div>
+    <div class="trust-item"><b>🔒 Aman</b><span>Akun Legal</span></div>
+    <div class="trust-item"><b>🔁 Garansi</b><span>Replace Cepat</span></div>
+    <div class="trust-item"><b>💳 QRIS</b><span>Semua E-Wallet</span></div>
+  </div>
 
-    <script>
-        const newsData = [
-            {
-                id: 0,
-                title: "Pemerintah Luncurkan Program Transformasi Digital Nasional 2025",
-                category: "politik",
-                excerpt: "Presiden mengumumkan program transformasi digital yang akan menjangkau seluruh pelosok negeri...",
-                content: "Presiden mengumumkan program transformasi digital yang akan menjangkau seluruh pelosok negeri. Program ini diharapkan dapat meningkatkan kualitas layanan publik dan mendorong pertumbuhan ekonomi digital di Indonesia.\n\nProgram ini mencakup pembangunan infrastruktur digital, pelatihan sumber daya manusia, dan pengembangan ekosistem startup lokal. Pemerintah mengalokasikan anggaran sebesar Rp 50 triliun untuk mendukung program ini.\n\nDiharapkan dalam 5 tahun ke depan, seluruh daerah di Indonesia dapat mengakses internet berkecepatan tinggi dan masyarakat dapat memanfaatkan teknologi digital untuk meningkatkan kesejahteraan.",
-                date: "6 November 2025",
-                author: "Admin Berita",
-                views: 1234,
-                icon: "📸"
-            },
-            {
-                id: 1,
-                title: "Rupiah Menguat Terhadap Dolar AS di Perdagangan Pagi Ini",
-                category: "ekonomi",
-                excerpt: "Nilai tukar rupiah terhadap dolar Amerika Serikat mengalami penguatan signifikan...",
-                content: "Nilai tukar rupiah terhadap dolar Amerika Serikat mengalami penguatan signifikan pada perdagangan pagi ini. Rupiah dibuka menguat 0,5% ke level Rp 15.200 per dolar AS.\n\nPenguatan ini didorong oleh sentimen positif investor terhadap ekonomi Indonesia dan kebijakan moneter Bank Indonesia yang dinilai efektif. Para analis memperkirakan tren penguatan ini akan berlanjut dalam jangka pendek.\n\nBank Indonesia menyatakan akan terus menjaga stabilitas nilai tukar rupiah sambil mendukung pemulihan ekonomi nasional.",
-                date: "6 November 2025",
-                author: "Tim Ekonomi",
-                views: 892,
-                icon: "💰"
-            },
-            {
-                id: 2,
-                title: "Startup Indonesia Raih Pendanaan 100 Juta Dolar dari Investor Global",
-                category: "teknologi",
-                excerpt: "Sebuah startup teknologi asal Indonesia berhasil mendapatkan pendanaan seri B...",
-                content: "Sebuah startup teknologi asal Indonesia berhasil mendapatkan pendanaan seri B sebesar 100 juta dolar AS dari konsorsium investor global. Pendanaan ini akan digunakan untuk ekspansi regional dan pengembangan produk.\n\nStartup yang bergerak di bidang financial technology ini telah melayani lebih dari 10 juta pengguna di Indonesia. Dengan pendanaan baru, mereka menargetkan ekspansi ke negara-negara Asia Tenggara lainnya.\n\nCEO perusahaan menyatakan bahwa pencapaian ini merupakan bukti kepercayaan investor terhadap potensi pasar Indonesia dan kualitas produk lokal.",
-                date: "6 November 2025",
-                author: "Redaksi Teknologi",
-                views: 1567,
-                icon: "💻"
-            },
-            {
-                id: 3,
-                title: "Timnas Indonesia Lolos ke Putaran Final Piala Asia 2026",
-                category: "olahraga",
-                excerpt: "Tim nasional sepak bola Indonesia berhasil meraih tiket ke putaran final...",
-                content: "Tim nasional sepak bola Indonesia berhasil meraih tiket ke putaran final Piala Asia 2026 setelah mengalahkan Thailand dengan skor 2-1 dalam pertandingan kualifikasi.\n\nKemenangan ini dicapai berkat gol-gol dari pemain muda berbakat yang terus menunjukkan performa impresif. Pelatih timnas menyatakan bangga dengan pencapaian tim dan optimis bisa bersaing di level Asia.\n\nSuporter Indonesia memenuhi stadion dan merayakan kemenangan bersejarah ini dengan meriah. Ini menjadi momentum penting bagi perkembangan sepak bola Indonesia.",
-                date: "5 November 2025",
-                author: "Reporter Olahraga",
-                views: 2341,
-                icon: "⚽"
-            },
-            {
-                id: 4,
-                title: "Film Indonesia Raih Penghargaan di Festival Film Internasional",
-                category: "hiburan",
-                excerpt: "Sebuah film drama Indonesia berhasil meraih penghargaan Best International Feature...",
-                content: "Sebuah film drama Indonesia berhasil meraih penghargaan Best International Feature di festival film bergengsi di Eropa. Film ini mengangkat tema budaya lokal dengan sinematografi yang memukau.\n\nSutradara film menyampaikan rasa syukur dan bangga dapat membawa nama Indonesia di kancah internasional. Film ini telah ditonton oleh jutaan penonton di berbagai negara.\n\nPencapaian ini menunjukkan bahwa industri perfilman Indonesia terus berkembang dan mampu bersaing di level global. Pemerintah memberikan apresiasi tinggi atas prestasi ini.",
-                date: "5 November 2025",
-                author: "Desk Hiburan",
-                views: 1098,
-                icon: "🎬"
-            },
-            {
-                id: 5,
-                title: "Proyek Kereta Cepat Jakarta-Surabaya Dimulai Tahun Depan",
-                category: "politik",
-                excerpt: "Pemerintah resmi mengumumkan bahwa proyek kereta cepat Jakarta-Surabaya...",
-                content: "Pemerintah resmi mengumumkan bahwa proyek kereta cepat Jakarta-Surabaya akan dimulai awal tahun depan. Proyek ambisius ini diharapkan dapat memangkas waktu tempuh menjadi hanya 3 jam.\n\nInvestasi untuk proyek ini mencapai ratusan triliun rupiah dan akan melibatkan kerjasama dengan beberapa negara. Pembangunan direncanakan akan selesai dalam 5 tahun.\n\nProyek ini diharapkan dapat meningkatkan konektivitas antar pulau dan mendorong pertumbuhan ekonomi di daerah yang dilalui jalur kereta cepat.",
-                date: "4 November 2025",
-                author: "Tim Politik",
-                views: 1876,
-                icon: "🚄"
-            }
-        ];
+  <div id="produk" class="section-head">
+    <h2><span class="icon-badge">🎬</span>Netflix Premium</h2>
+    <span class="section-tag">Sharing / Privat</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-netflix"><img src="https://cdn.simpleicons.org/netflix/E50914" alt="Netflix" loading="lazy"></div>
+      <div>
+        <div class="card-title">Netflix Premium</div>
+        <div class="card-note">1P1U = 1 Profil 1 User &middot; Kualitas 4K UHD</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant">
+        <div class="variant-info"><span class="variant-name">Sharing 1 Hari (1P1U)</span></div>
+        <div class="variant-right"><span class="variant-price">Rp 5rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Netflix%20Sharing%201%20Hari%20(1P1U)%20-%20Rp5.000" target="_blank">Order</a></div>
+      </div>
+      <div class="variant">
+        <div class="variant-info"><span class="variant-name">Sharing 3 Hari (1P1U)</span></div>
+        <div class="variant-right"><span class="variant-price">Rp 10rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Netflix%20Sharing%203%20Hari%20(1P1U)%20-%20Rp10.000" target="_blank">Order</a></div>
+      </div>
+      <div class="variant">
+        <div class="variant-info"><span class="variant-name">Sharing 7 Hari (1P1U)</span></div>
+        <div class="variant-right"><span class="variant-price">Rp 15rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Netflix%20Sharing%207%20Hari%20(1P1U)%20-%20Rp15.000" target="_blank">Order</a></div>
+      </div>
+      <div class="variant">
+        <div class="variant-info"><span class="variant-name">Sharing 1 Bulan (1P1U)</span></div>
+        <div class="variant-right"><span class="variant-price">Rp 40rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Netflix%20Sharing%201%20Bulan%20(1P1U)%20-%20Rp40.000" target="_blank">Order</a></div>
+      </div>
+      <div class="variant">
+        <div class="variant-info"><span class="variant-name">Sharing 1 Bulan (1P2U)</span></div>
+        <div class="variant-right"><span class="variant-price">Rp 30rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Netflix%20Sharing%201%20Bulan%20(1P2U)%20-%20Rp30.000" target="_blank">Order</a></div>
+      </div>
+      <div class="variant">
+        <div class="variant-info"><span class="variant-name">Privat 1 Bulan</span></div>
+        <div class="variant-right"><span class="variant-price">Rp 175rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Netflix%20Privat%201%20Bulan%20-%20Rp175.000" target="_blank">Order</a></div>
+      </div>
+    </div>
+  </div>
 
-        let currentCategory = 'all';
+  <div class="section-head">
+    <h2><span class="icon-badge">🎨</span>Canva Pro</h2>
+    <span class="section-tag">Full Akses</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-canva"><img src="https://cdn.simpleicons.org/canva/00C4CC" alt="Canva" loading="lazy"></div>
+      <div>
+        <div class="card-title">Canva Pro</div>
+        <div class="card-note">Semua fitur premium terbuka</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant"><div class="variant-info"><span class="variant-name">1 Hari</span></div><div class="variant-right"><span class="variant-price">Rp 1rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Canva%20Pro%201%20Hari%20-%20Rp1.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">3 Hari</span></div><div class="variant-right"><span class="variant-price">Rp 2rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Canva%20Pro%203%20Hari%20-%20Rp2.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">7 Hari</span></div><div class="variant-right"><span class="variant-price">Rp 5rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Canva%20Pro%207%20Hari%20-%20Rp5.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 10rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Canva%20Pro%201%20Bulan%20-%20Rp10.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">6 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 15rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Canva%20Pro%206%20Bulan%20-%20Rp15.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">1 Tahun</span></div><div class="variant-right"><span class="variant-price">Rp 25rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Canva%20Pro%201%20Tahun%20-%20Rp25.000" target="_blank">Order</a></div></div>
+    </div>
+  </div>
 
-        function renderNews() {
-            const grid = document.getElementById('newsGrid');
-            grid.innerHTML = '';
-            
-            const filteredNews = currentCategory === 'all' 
-                ? newsData.slice(1) 
-                : newsData.slice(1).filter(n => n.category === currentCategory);
+  <div class="section-head">
+    <h2><span class="icon-badge">▶️</span>YouTube Premium</h2>
+    <span class="section-tag">Family Plan</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-youtube"><img src="https://cdn.simpleicons.org/youtube/FF0000" alt="YouTube" loading="lazy"></div>
+      <div>
+        <div class="card-title">YouTube Premium</div>
+        <div class="card-note">Bebas iklan &middot; Background play</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant"><div class="variant-info"><span class="variant-name">Famplan 1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 10rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Youtube%20Premium%20Famplan%201%20Bulan%20-%20Rp10.000" target="_blank">Order</a></div></div>
+    </div>
+  </div>
 
-            filteredNews.forEach(news => {
-                const card = `
-                    <div class="news-card" onclick="showArticle(${news.id})">
-                        <div class="news-image">${news.icon}</div>
-                        <div class="news-content">
-                            <span class="category-badge">${news.category.toUpperCase()}</span>
-                            <h3>${news.title}</h3>
-                            <p>${news.excerpt}</p>
-                            <div class="news-meta">
-                                <span>📅 ${news.date}</span>
-                                <span>👁️ ${news.views}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                grid.innerHTML += card;
-            });
-        }
+  <div class="section-head">
+    <h2><span class="icon-badge">✂️</span>CapCut Pro</h2>
+    <span class="section-tag">Garansi 7 Hari</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-capcut"><img src="https://cdn.simpleicons.org/capcut/000000" alt="CapCut" loading="lazy"></div>
+      <div>
+        <div class="card-title">CapCut Pro</div>
+        <div class="card-note">Semua efek &amp; template premium</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant"><div class="variant-info"><span class="variant-name">Sharing 1 Bulan</span><span class="variant-sub">Garansi 7 hari</span></div><div class="variant-right"><span class="variant-price">Rp 18rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20CapCut%20Pro%20Sharing%201%20Bulan%20-%20Rp18.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Privat 1 Bulan</span><span class="variant-sub">Garansi 7 hari</span></div><div class="variant-right"><span class="variant-price">Rp 45rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20CapCut%20Pro%20Privat%201%20Bulan%20-%20Rp45.000" target="_blank">Order</a></div></div>
+    </div>
+  </div>
 
-        function filterCategory(category) {
-            currentCategory = category;
-            
-            document.querySelectorAll('.nav-links a').forEach(link => {
-                link.classList.remove('active');
-            });
-            event.target.classList.add('active');
-            
-            renderNews();
-        }
+  <div class="section-head">
+    <h2><span class="icon-badge">📺</span>Vidio Platinum</h2>
+    <span class="section-tag">Sharing / Privat</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-vidio"><img src="https://cdn.simpleicons.org/vidio/FF5F00" alt="Vidio" loading="lazy"></div>
+      <div>
+        <div class="card-title">Vidio Platinum</div>
+        <div class="card-note">Live TV &amp; Liga favorit</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant"><div class="variant-info"><span class="variant-name">Sharing 2U 1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 24rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Vidio%20Platinum%20Sharing%202U%201%20Bulan%20-%20Rp24.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Privat 1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 35rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Vidio%20Platinum%20Privat%201%20Bulan%20-%20Rp35.000" target="_blank">Order</a></div></div>
+    </div>
+    <div class="footnote">Privat max login 2 perangkat &middot; Sharing max login 1 perangkat.</div>
+  </div>
 
-        function showArticle(id) {
-            const article = newsData.find(n => n.id === id);
-            const articleView = document.getElementById('articleView');
-            const homeView = document.getElementById('homeView');
-            
-            articleView.innerHTML = `
-                <button class="back-button" onclick="showHome()">← Kembali</button>
-                <article class="article-view">
-                    <span class="category-badge">${article.category.toUpperCase()}</span>
-                    <h1>${article.title}</h1>
-                    <div class="article-meta">
-                        <span>📅 ${article.date}</span>
-                        <span>✍️ ${article.author}</span>
-                        <span>👁️ ${article.views} views</span>
-                    </div>
-                    <div class="article-image">${article.icon}</div>
-                    <div class="article-content">
-                        ${article.content.split('\n\n').map(p => `<p>${p}</p>`).join('')}
-                    </div>
-                </article>
-            `;
-            
-            homeView.classList.add('hidden');
-            articleView.classList.remove('hidden');
-            window.scrollTo(0, 0);
-        }
+  <div class="section-head">
+    <h2><span class="icon-badge">🎧</span>Spotify Premium</h2>
+    <span class="section-tag">Family / Individual</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-spotify"><img src="https://cdn.simpleicons.org/spotify/1ED760" alt="Spotify" loading="lazy"></div>
+      <div>
+        <div class="card-title">Spotify Premium</div>
+        <div class="card-note">Streaming musik tanpa iklan</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant"><div class="variant-info"><span class="variant-name">Famplan 1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 25rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Spotify%20Famplan%201%20Bulan%20-%20Rp25.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Famplan 2 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 40rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Spotify%20Famplan%202%20Bulan%20-%20Rp40.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Famplan 3 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 70rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Spotify%20Famplan%203%20Bulan%20-%20Rp70.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Indplan 1 Bulan</span><span class="variant-sub">PPJ, no replace</span></div><div class="variant-right"><span class="variant-price">Rp 45rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Spotify%20Indplan%201%20Bulan%20(PPJ%20no%20replace)%20-%20Rp45.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Indplan 1 Bulan</span><span class="variant-sub">PPJ, replace/akun seller</span></div><div class="variant-right"><span class="variant-price">Rp 25rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Spotify%20Indplan%201%20Bulan%20(PPJ%20replace)%20-%20Rp25.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Indplan 3 Bulan</span><span class="variant-sub">PPJ, replace/akun seller</span></div><div class="variant-right"><span class="variant-price">Rp 50rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Spotify%20Indplan%203%20Bulan%20(PPJ%20replace)%20-%20Rp50.000" target="_blank">Order</a></div></div>
+    </div>
+    <div class="footnote">Family plan tidak bisa ganti email &middot; Individual bisa ganti email &middot; Durasi billing mengikuti masa aktif pembelian.</div>
+  </div>
 
-        function showHome() {
-            document.getElementById('homeView').classList.remove('hidden');
-            document.getElementById('articleView').classList.add('hidden');
-            window.scrollTo(0, 0);
-        }
+  <div class="section-head">
+    <h2><span class="icon-badge">📞</span>Get Contact</h2>
+    <span class="section-tag">Cek &amp; Privat</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-getcontact"><img src="https://logo.clearbit.com/getcontact.com" alt="Get Contact" loading="lazy" onerror="this.parentElement.innerHTML='<span style=\'font-family:Space Grotesk,sans-serif;font-weight:700;font-size:14px;color:#4285f4\'>GC</span>'"></div>
+      <div>
+        <div class="card-title">Get Contact</div>
+        <div class="card-note">Deteksi identitas nomor tak dikenal</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant"><div class="variant-info"><span class="variant-name">Cek 1 Nomor Telepon</span></div><div class="variant-right"><span class="variant-price">Rp 1rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20cek%201%20nomor%20telepon%20Get%20Contact%20-%20Rp1.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Privat 1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 30rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Get%20Contact%20Privat%201%20Bulan%20-%20Rp30.000" target="_blank">Order</a></div></div>
+    </div>
+  </div>
 
-        function searchNews() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            if (!query) {
-                renderNews();
-                return;
-            }
+  <div class="section-head">
+    <h2><span class="icon-badge">🎞️</span>Alight Motion</h2>
+    <span class="section-tag">Sharing / Privat</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-alight"><img src="https://logo.clearbit.com/alightmotion.com" alt="Alight Motion" loading="lazy" onerror="this.parentElement.innerHTML='<span style=\'font-family:Space Grotesk,sans-serif;font-weight:700;font-size:13px;color:#7c4dff\'>AM</span>'"></div>
+      <div>
+        <div class="card-title">Alight Motion</div>
+        <div class="card-note">Edit video &amp; motion graphic tanpa watermark</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant"><div class="variant-info"><span class="variant-name">Sharing 1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 10rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Alight%20Motion%20Sharing%201%20Bulan%20-%20Rp10.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Sharing 1 Tahun</span></div><div class="variant-right"><span class="variant-price">Rp 20rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Alight%20Motion%20Sharing%201%20Tahun%20-%20Rp20.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Privat 1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 15rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Alight%20Motion%20Privat%201%20Bulan%20-%20Rp15.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Privat 1 Tahun</span></div><div class="variant-right"><span class="variant-price">Rp 35rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Alight%20Motion%20Privat%201%20Tahun%20-%20Rp35.000" target="_blank">Order</a></div></div>
+    </div>
+  </div>
 
-            const grid = document.getElementById('newsGrid');
-            const filtered = newsData.filter(n => 
-                n.title.toLowerCase().includes(query) || 
-                n.excerpt.toLowerCase().includes(query)
-            );
+  <div class="section-head">
+    <h2><span class="icon-badge">🛡️</span>VPN</h2>
+    <span class="section-tag">Sharing</span>
+  </div>
+  <div class="card">
+    <div class="card-top">
+      <div class="card-icon ic-vpn" style="display:flex;gap:2px;padding:6px;">
+        <img src="https://cdn.simpleicons.org/nordvpn/4687C6" alt="NordVPN" loading="lazy" style="width:33%;height:100%;object-fit:contain;">
+        <img src="https://logo.clearbit.com/windscribe.com" alt="Windscribe" loading="lazy" style="width:33%;height:100%;object-fit:contain;">
+        <img src="https://logo.clearbit.com/vyprvpn.com" alt="VyprVPN" loading="lazy" style="width:33%;height:100%;object-fit:contain;">
+      </div>
+      <div>
+        <div class="card-title">Layanan VPN</div>
+        <div class="card-note">Akses aman &amp; privasi terjaga</div>
+      </div>
+    </div>
+    <div class="variants">
+      <div class="variant"><div class="variant-info"><span class="variant-name">NordVPN Sharing 1 Tahun</span></div><div class="variant-right"><span class="variant-price">Rp 28rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20NordVPN%20Sharing%201%20Tahun%20-%20Rp28.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">Windscribe Sharing 1 Bulan</span></div><div class="variant-right"><span class="variant-price">Rp 25rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20Windscribe%20Sharing%201%20Bulan%20-%20Rp25.000" target="_blank">Order</a></div></div>
+      <div class="variant"><div class="variant-info"><span class="variant-name">VyprVPN Sharing 1 Tahun</span></div><div class="variant-right"><span class="variant-price">Rp 30rb</span><a class="order-btn" href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20order%20VyprVPN%20Sharing%201%20Tahun%20-%20Rp30.000" target="_blank">Order</a></div></div>
+    </div>
+  </div>
 
-            grid.innerHTML = '';
-            filtered.forEach(news => {
-                const card = `
-                    <div class="news-card" onclick="showArticle(${news.id})">
-                        <div class="news-image">${news.icon}</div>
-                        <div class="news-content">
-                            <span class="category-badge">${news.category.toUpperCase()}</span>
-                            <h3>${news.title}</h3>
-                            <p>${news.excerpt}</p>
-                            <div class="news-meta">
-                                <span>📅 ${news.date}</span>
-                                <span>👁️ ${news.views}</span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                grid.innerHTML += card;
-            });
-        }
+  <div class="section-head">
+    <h2><span class="icon-badge">📋</span>Cara Order</h2>
+    <span class="section-tag">3 Langkah</span>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-text"><b>Pilih produk</b><span>Tekan tombol Order di produk yang kamu mau.</span></div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-text"><b>Kirim ke WhatsApp</b><span>Pesan otomatis terisi, tinggal kirim ke admin.</span></div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-text"><b>Bayar &amp; terima akun</b><span>Bayar via QRIS, akun dikirim setelah pembayaran dikonfirmasi.</span></div>
+    </div>
+  </div>
 
-        document.getElementById('searchInput').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                searchNews();
-            }
-        });
+  <footer>
+    Semua transaksi diproses manual oleh admin via WhatsApp.<br>
+    Harga dapat berubah sewaktu-waktu tanpa pemberitahuan.<br>
+    &copy; 2026 KRIS DIGITAL.
+  </footer>
 
-        renderNews();
-    </script>
+</div>
+
+<a href="https://wa.me/6285646366860?text=Halo%2C%20saya%20mau%20tanya-tanya%20produk" target="_blank" class="float-wa">
+  💬 Chat Admin
+</a>
+
 </body>
 </html>
